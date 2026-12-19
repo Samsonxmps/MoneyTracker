@@ -106,8 +106,12 @@ describe('MyMoney Single Source of Truth Selectors', () => {
     expect(reportBreakdown[0].id).toBe('food');
   });
 
-  it('formats Indian currency with 2 decimals and dates as "27 Nov 2026"', () => {
+  it('formats Indian currency and AED with proper grouping and 2 decimals, and dates as "27 Nov 2026"', () => {
     expect(formatCurrency(123456.5, '₹')).toBe('₹1,23,456.50');
+    expect(formatCurrency(100000, '₹')).toBe('₹1,00,000.00');
+    expect(formatCurrency(1250.5, 'AED')).toBe('AED 1,250.50');
+    expect(formatCurrency(100000, 'AED')).toBe('AED 100,000.00');
+    expect(formatCurrency(-250, 'AED')).toBe('-AED 250.00');
     expect(formatDate('2026-11-27')).toBe('27 Nov 2026');
   });
 });

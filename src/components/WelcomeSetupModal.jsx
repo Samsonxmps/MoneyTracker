@@ -2,7 +2,14 @@ import React, { useState } from 'react';
 import { ShieldCheck, Upload, Wallet } from 'lucide-react';
 import { useMoney } from '../store/MoneyContext';
 
-const CURRENCY_OPTIONS = ['₹', '$', '€', '£', '¥'];
+const CURRENCY_OPTIONS = [
+  { value: '₹', label: '₹ (INR)' },
+  { value: 'AED', label: 'AED (UAE Dirham)' },
+  { value: '$', label: '$ (USD)' },
+  { value: '€', label: '€ (EUR)' },
+  { value: '£', label: '£ (GBP)' },
+  { value: '¥', label: '¥ (JPY)' },
+];
 
 /**
  * First-run welcome & setup screen shown when a user opens MyMoney for the first time.
@@ -68,9 +75,9 @@ export default function WelcomeSetupModal({ onImportBackupClick }) {
                 onChange={(e) => setCurrency(e.target.value)}
                 className="mm-input mt-1 w-full px-3 py-2 text-sm"
               >
-                {CURRENCY_OPTIONS.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+                {CURRENCY_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
                   </option>
                 ))}
               </select>

@@ -154,8 +154,11 @@ export function DailyTrendBarChart({ dailyData, currency = '₹', disableAnimati
                   tick={{ fontSize: 11, fill: THEME.textMuted }}
                   axisLine={false}
                   tickLine={false}
-                  width={54}
-                  tickFormatter={(v) => `${currency}${v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v}`}
+                  width={currency === 'AED' ? 66 : 54}
+                  tickFormatter={(v) => {
+                    const prefix = currency === 'AED' ? 'AED ' : currency;
+                    return `${prefix}${v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v}`;
+                  }}
                 />
                 <Tooltip
                   formatter={(value) => [formatCurrency(value, currency), 'Spent']}

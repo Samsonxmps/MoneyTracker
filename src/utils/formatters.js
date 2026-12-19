@@ -15,17 +15,21 @@ const MONTH_LONG = [
 ];
 
 /**
- * Format a numeric amount using Indian number formatting (en-IN) with 2 decimal places.
- * Example: 123456.5 -> "₹1,23,456.50"
+ * Format a numeric amount using currency-appropriate number grouping with 2 decimal places:
+ * - ₹ uses Indian grouping (en-IN): "₹1,00,000.00"
+ * - AED uses standard grouping with a space: "AED 100,000.00"
+ * - Other currencies use standard grouping (en-US): "$100,000.00"
  */
 export function formatCurrency(amount, currency = '₹') {
   const num = Number(amount) || 0;
   const isNegative = num < 0;
-  const formatted = Math.abs(num).toLocaleString('en-IN', {
+  const locale = currency === '₹' ? 'en-IN' : 'en-US';
+  const formatted = Math.abs(num).toLocaleString(locale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  return `${isNegative ? '-' : ''}${currency}${formatted}`;
+  const prefix = currency === 'AED' ? 'AED ' : currency;
+  return `${isNegative ? '-' : ''}${prefix}${formatted}`;
 }
 
 /**
